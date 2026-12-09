@@ -9,6 +9,7 @@ import {
   ISettings,
 } from "./settings";
 import CalendarView from "./view";
+import { CALENDAR_VIEW_TYPE, CalendarBasesView, calendarOptions } from "./bases/calendarView";
 
 declare global {
   interface Window {
@@ -34,6 +35,16 @@ export default class CalendarPlugin extends Plugin {
         this.options = value;
       })
     );
+
+    // the "Calendar" layout for Bases (Obsidian 1.10+)
+    if (typeof this.registerBasesView === "function") {
+      this.registerBasesView(CALENDAR_VIEW_TYPE, {
+        name: "Calendar",
+        icon: "calendar-days",
+        factory: (controller, containerEl) => new CalendarBasesView(controller, containerEl),
+        options: calendarOptions,
+      });
+    }
 
     this.registerView(
       VIEW_TYPE_CALENDAR,
@@ -74,13 +85,7 @@ export default class CalendarPlugin extends Plugin {
 
     this.addSettingTab(new CalendarSettingsTab(this.app, this));
 
-    if (this.app.workspace.layoutReady) {
-      this.initLeaf();
-    } else {
-      this.registerEvent(
-        this.app.workspace.on("layout-ready", this.initLeaf.bind(this))
-      );
-    }
+    this.app.workspace.onLayoutReady(() => this.initLeaf());
   }
 
   initLeaf(): void {

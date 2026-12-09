@@ -1,11 +1,10 @@
 {
-  "id": "calendar",
-  "name": "Calendar",
-  "description": "Calendar view of your daily notes",
+  "id": "bases-calendar",
+  "name": "Calendar (Bases)",
+  "description": "A Notion-like calendar layout for Bases (month and week, drag notes between days), plus the calendar of daily notes in the sidebar.",
   "version": "1.5.10",
-  "author": "Liam Cain",
-  "authorUrl": "https://github.com/liamcain/",
-  "fundingUrl": "https://www.buymeacoffee.com/liamcain",
+  "author": "tungngreen",
+  "authorUrl": "https://github.com/tungngreen/obsidian-calendar-plugin",
   "isDesktopOnly": false,
-  "minAppVersion": "0.9.11"
+  "minAppVersion": "1.10.0"
 }
